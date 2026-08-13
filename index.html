@@ -29,7 +29,16 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- Weather Widget -->
+    <section class="weather-section">
+        <div class="container">
+            <div class="weather-card" id="weatherCard">
+                <div class="weather-loading">
+                    <p>Loading weather...</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <section id="about" class="about">
         <div class="container">
             <h2>About Me</h2>
@@ -88,5 +97,142 @@
             <p>&copy; 2026 Sofía. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        // Weather widget functionality
+        const weatherCard = document.getElementById('weatherCard');
+
+        // Map WMO weather codes to descriptions and emojis
+        const weatherEmojis = {
+            0: { desc: 'Clear Sky', emoji: '☀️' },
+            1: { desc: 'Mainly Clear', emoji: '🌤️' },
+            2: { desc: 'Partly Cloudy', emoji: '⛅' },
+            3: { desc: 'Overcast', emoji: '☁️' },
+            45: { desc: 'Foggy', emoji: '🌫️' },
+            48: { desc: 'Foggy', emoji: '🌫️' },
+            51: { desc: 'Light Drizzle', emoji: '🌧️' },
+            53: { desc: 'Drizzle', emoji: '🌧️' },
+            55: { desc: 'Heavy Drizzle', emoji: '🌧️' },
+            61: { desc: 'Slight Rain', emoji: '🌧️' },
+            63: { desc: 'Moderate Rain', emoji: '🌧️' },
+            65: { desc: 'Heavy Rain', emoji: '⛈️' },
+            71: { desc: 'Slight Snow', emoji: '🌨️' },
+            73: { desc: 'Moderate Snow', emoji: '🌨️' },
+            75: { desc: 'Heavy Snow', emoji: '❄️' },
+            77: { desc: 'Snow Grains', emoji: '🌨️' },
+            80: { desc: 'Slight Rain Showers', emoji: '🌧️' },
+            81: { desc: 'Moderate Rain Showers', emoji: '⛈️' },
+            82: { desc: 'Violent Rain Showers', emoji: '⛈️' },
+            85: { desc: 'Slight Snow Showers', emoji: '🌨️' },
+            86: { desc: 'Heavy Snow Showers', emoji: '❄️' },
+            95: { desc: 'Thunderstorm', emoji: '⛈️' },
+            96: { desc: 'Thunderstorm with Hail', emoji: '⛈️' },
+            99: { desc: 'Thunderstorm with Hail', emoji: '⛈️' }
+        };
+
+        function getWeatherEmoji(code) {
+            return weatherEmojis[code] || { desc: 'Unknown', emoji: '🌡️' };
+        }
+
+        function displayWeather(data, location) {
+            const current = data.current;
+            const temp = Math.round(current.temperature_2m);
+            const weatherCode = current.weather_code;
+            const { emoji, desc } = getWeatherEmoji(weatherCode);
+            const humidity = current.relative_humidity;
+
+            weatherCard.innerHTML = `
+                <div class="weather-content">
+                    <div class="weather-main">
+                        <div class="weather-emoji">${emoji}</div>
+                        <div class="weather-temp">
+                            <span class="temp-value">${temp}°C</span>
+                            <span class="weather-desc">${desc}</span>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value">${humidity}%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">${location}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayError(message) {
+            weatherCard.innerHTML = `
+                <div class="weather-error">
+                    <p>📍 ${message}</p>
+                </div>
+            `;
+        }
+
+        function fetchWeather(latitude, longitude, locationName) {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,relative_humidity&timezone=auto`;
+            
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) throw new Error('Weather API error');
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data.current) throw new Error('Invalid weather data');
+                    displayWeather(data, locationName);
+                })
+                .catch(error => {
+                    console.error('Weather fetch error:', error);
+                    displayError('Weather unavailable');
+                });
+        }
+
+        function getGeolocation() {
+            // Set a timeout for geolocation - use fallback if it takes too long
+            let geoTimeout = setTimeout(() => {
+                console.log('Geolocation timeout - using default location');
+                displayError('Enable location access to see your weather in real time');
+                // Still fetch default weather, but show the prompt
+                fetchWeather(37.7749, -122.4194, 'Enable location →');
+            }, 5000);
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        clearTimeout(geoTimeout);
+                        const { latitude, longitude } = position.coords;
+                        const locationName = `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`;
+                        fetchWeather(latitude, longitude, locationName);
+                    },
+                    error => {
+                        clearTimeout(geoTimeout);
+                        console.log('Geolocation denied - showing prompt');
+                        // User denied location access
+                        displayError('Enable location access to see your weather in real time');
+                        // Still show a default location but with the prompt visible
+                        fetchWeather(37.7749, -122.4194, 'Enable location →');
+                    },
+                    {
+                        timeout: 4000,
+                        enableHighAccuracy: false
+                    }
+                );
+            } else {
+                clearTimeout(geoTimeout);
+                // Geolocation not available
+                displayError('Enable location access to see your weather in real time');
+            }
+        }
+
+        // Load weather on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', getGeolocation);
+        } else {
+            getGeolocation();
+        }
+    </script>
 </body>
 </html>
