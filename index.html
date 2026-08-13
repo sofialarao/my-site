@@ -141,6 +141,27 @@
             const { emoji, desc } = getWeatherEmoji(weatherCode);
             const humidity = current.relative_humidity;
 
+            // Build weekly forecast
+            const daily = data.daily;
+            const weeklyHTML = daily.time.slice(0, 7).map((date, index) => {
+                const code = daily.weather_code[index];
+                const { emoji: dayEmoji } = getWeatherEmoji(code);
+                const maxTemp = Math.round(daily.temperature_2m_max[index]);
+                const minTemp = Math.round(daily.temperature_2m_min[index]);
+                const dayName = new Date(date).toLocaleDateString('en-US', { weekday: 'short' });
+                
+                return `
+                    <div class="forecast-day">
+                        <div class="forecast-day-name">${dayName}</div>
+                        <div class="forecast-emoji">${dayEmoji}</div>
+                        <div class="forecast-temps">
+                            <span class="forecast-max">${maxTemp}°</span>
+                            <span class="forecast-min">${minTemp}°</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
             weatherCard.innerHTML = `
                 <div class="weather-content">
                     <div class="weather-main">
@@ -160,6 +181,12 @@
                             <span class="detail-value">${location}</span>
                         </div>
                     </div>
+                    <div class="weather-weekly">
+                        <h4>7-Day Forecast</h4>
+                        <div class="forecast-grid">
+                            ${weeklyHTML}
+                        </div>
+                    </div>
                 </div>
             `;
         }
@@ -173,7 +200,7 @@
         }
 
         function fetchWeather(latitude, longitude, locationName) {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,relative_humidity&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,relative_humidity&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
             
             fetch(url)
                 .then(response => {
@@ -181,7 +208,7 @@
                     return response.json();
                 })
                 .then(data => {
-                    if (!data.current) throw new Error('Invalid weather data');
+                    if (!data.current || !data.daily) throw new Error('Invalid weather data');
                     displayWeather(data, locationName);
                 })
                 .catch(error => {
