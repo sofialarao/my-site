@@ -3,260 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sofía - Designer</title>
+    <title>Sofia Lara - My Links</title>
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo">Sofía</a>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="pages/about.html">About</a></li>
-                <li><a href="pages/portfolio.html">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Hi, I'm Sofía</h1>
-            <p class="subtitle">A passionate designer crafting beautiful digital experiences</p>
-            <a href="pages/portfolio.html" class="cta-button">View My Work</a>
-        </div>
-        
-        <!-- Weather Widget -->
-        <div class="weather-card" id="weatherCard">
-            <div class="weather-loading">
-                <p>Loading weather...</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <p>I'm a designer dedicated to creating visually stunning and user-friendly designs. With a keen eye for detail and a passion for innovation, I bring ideas to life through thoughtful design.</p>
-                <p>My expertise spans UI/UX design, branding, and digital aesthetics. I believe that great design is not just beautiful—it's functional and purposeful.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2>Portfolio</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
-                    <h3>Project One</h3>
-                    <p>A modern web design showcasing minimalist aesthetics and smooth interactions.</p>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="card">
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-photo">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="profileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="60" fill="url(#profileGradient)"/>
+                        <circle cx="60" cy="40" r="20" fill="#ffffff" opacity="0.9"/>
+                        <ellipse cx="60" cy="75" rx="30" ry="25" fill="#ffffff" opacity="0.9"/>
+                    </svg>
                 </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
-                    <h3>Project Two</h3>
-                    <p>Brand identity design with cohesive visual language and elegant typography.</p>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
-                    <h3>Project Three</h3>
-                    <p>User interface design focused on intuitive navigation and beautiful visual hierarchy.</p>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
-                    <h3>Project Four</h3>
-                    <p>Digital campaign design combining creativity with strategic messaging.</p>
-                </div>
+                <h1>Sofia Lara</h1>
+                <p class="bio">Product Designer & Creative Developer</p>
             </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <p>I'd love to hear about your next project. Feel free to reach out!</p>
-            <div class="contact-links">
-                <a href="mailto:sofia@example.com" class="contact-button">Email Me</a>
-                <a href="#" class="contact-button">LinkedIn</a>
-                <a href="#" class="contact-button">Instagram</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Sofía. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Weather widget functionality
-        const weatherCard = document.getElementById('weatherCard');
-
-        // Map WMO weather codes to descriptions and emojis
-        const weatherEmojis = {
-            0: { desc: 'Clear Sky', emoji: '☀️' },
-            1: { desc: 'Mainly Clear', emoji: '🌤️' },
-            2: { desc: 'Partly Cloudy', emoji: '⛅' },
-            3: { desc: 'Overcast', emoji: '☁️' },
-            45: { desc: 'Foggy', emoji: '🌫️' },
-            48: { desc: 'Foggy', emoji: '🌫️' },
-            51: { desc: 'Light Drizzle', emoji: '🌧️' },
-            53: { desc: 'Drizzle', emoji: '🌧️' },
-            55: { desc: 'Heavy Drizzle', emoji: '🌧️' },
-            61: { desc: 'Slight Rain', emoji: '🌧️' },
-            63: { desc: 'Moderate Rain', emoji: '🌧️' },
-            65: { desc: 'Heavy Rain', emoji: '⛈️' },
-            71: { desc: 'Slight Snow', emoji: '🌨️' },
-            73: { desc: 'Moderate Snow', emoji: '🌨️' },
-            75: { desc: 'Heavy Snow', emoji: '❄️' },
-            77: { desc: 'Snow Grains', emoji: '🌨️' },
-            80: { desc: 'Slight Rain Showers', emoji: '🌧️' },
-            81: { desc: 'Moderate Rain Showers', emoji: '⛈️' },
-            82: { desc: 'Violent Rain Showers', emoji: '⛈️' },
-            85: { desc: 'Slight Snow Showers', emoji: '🌨️' },
-            86: { desc: 'Heavy Snow Showers', emoji: '❄️' },
-            95: { desc: 'Thunderstorm', emoji: '⛈️' },
-            96: { desc: 'Thunderstorm with Hail', emoji: '⛈️' },
-            99: { desc: 'Thunderstorm with Hail', emoji: '⛈️' }
-        };
-
-        function getWeatherEmoji(code) {
-            return weatherEmojis[code] || { desc: 'Unknown', emoji: '🌡️' };
-        }
-
-        function displayWeather(data, location) {
-            const current = data.current;
-            const temp = Math.round(current.temperature_2m);
-            const weatherCode = current.weather_code;
-            const { emoji, desc } = getWeatherEmoji(weatherCode);
-            const humidity = current.relative_humidity;
-
-            // Build weekly forecast
-            const daily = data.daily;
-            const weeklyHTML = daily.time.slice(0, 7).map((date, index) => {
-                const code = daily.weather_code[index];
-                const { emoji: dayEmoji } = getWeatherEmoji(code);
-                const maxTemp = Math.round(daily.temperature_2m_max[index]);
-                const minTemp = Math.round(daily.temperature_2m_min[index]);
-                const dayName = new Date(date).toLocaleDateString('en-US', { weekday: 'short' });
+            <!-- Links Section -->
+            <div class="links-section">
+                <a href="https://www.figma.com/proto/KavHEjlXpLE4CH82iws11U/2026-SOFIA-LARA---MY-PORTFOLIO---Case-Studies?node-id=101-114&viewport=292,2005,0.14&t=T2SCNYnSjOrR8rMW-1&scaling=contain&content-scaling=fixed&starting-point-node-id=101:114&page-id=0:1" class="link-button" target="_blank">
+                    <span class="link-icon">🎨</span>
+                    <span>Portfolio</span>
+                </a>
                 
-                return `
-                    <div class="forecast-day">
-                        <div class="forecast-day-name">${dayName}</div>
-                        <div class="forecast-emoji">${dayEmoji}</div>
-                        <div class="forecast-temps">
-                            <span class="forecast-max">${maxTemp}°</span>
-                            <span class="forecast-min">${minTemp}°</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                <a href="https://linkedin.com/in/sofialarao" class="link-button" target="_blank">
+                    <span class="link-icon">💼</span>
+                    <span>LinkedIn</span>
+                </a>
+                
+                <a href="mailto:sofiasilo@gmail.com" class="link-button">
+                    <span class="link-icon">✉️</span>
+                    <span>Email</span>
+                </a>
+            </div>
 
-            weatherCard.innerHTML = `
-                <div class="weather-content">
-                    <div class="weather-main">
-                        <div class="weather-emoji">${emoji}</div>
-                        <div class="weather-temp">
-                            <span class="temp-value">${temp}°C</span>
-                            <span class="weather-desc">${desc}</span>
-                        </div>
-                    </div>
-                    <div class="weather-details">
-                        <div class="detail-item">
-                            <span class="detail-label">Humidity</span>
-                            <span class="detail-value">${humidity}%</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Location</span>
-                            <span class="detail-value">${location}</span>
-                        </div>
-                    </div>
-                    <div class="weather-weekly">
-                        <h4>7-Day Forecast</h4>
-                        <div class="forecast-grid">
-                            ${weeklyHTML}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
+            <!-- Dark Mode Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
 
-        function displayError(message) {
-            weatherCard.innerHTML = `
-                <div class="weather-error">
-                    <p>📍 ${message}</p>
-                </div>
-            `;
-        }
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ☕ and <span class="copilot-emoji">✨</span></p>
+        </footer>
+    </div>
 
-        function fetchWeather(latitude, longitude, locationName) {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,relative_humidity&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
-            
-            fetch(url)
-                .then(response => {
-                    if (!response.ok) throw new Error('Weather API error');
-                    return response.json();
-                })
-                .then(data => {
-                    if (!data.current || !data.daily) throw new Error('Invalid weather data');
-                    displayWeather(data, locationName);
-                })
-                .catch(error => {
-                    console.error('Weather fetch error:', error);
-                    displayError('Weather unavailable');
-                });
-        }
-
-        function getGeolocation() {
-            // Set a timeout for geolocation - use fallback if it takes too long
-            let geoTimeout = setTimeout(() => {
-                console.log('Geolocation timeout - using default location');
-                displayError('Enable location access to see your weather in real time');
-                // Still fetch default weather, but show the prompt
-                fetchWeather(37.7749, -122.4194, 'Enable location →');
-            }, 5000);
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    position => {
-                        clearTimeout(geoTimeout);
-                        const { latitude, longitude } = position.coords;
-                        const locationName = `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`;
-                        fetchWeather(latitude, longitude, locationName);
-                    },
-                    error => {
-                        clearTimeout(geoTimeout);
-                        console.log('Geolocation denied - showing prompt');
-                        // User denied location access
-                        displayError('Enable location access to see your weather in real time');
-                        // Still show a default location but with the prompt visible
-                        fetchWeather(37.7749, -122.4194, 'Enable location →');
-                    },
-                    {
-                        timeout: 4000,
-                        enableHighAccuracy: false
-                    }
-                );
-            } else {
-                clearTimeout(geoTimeout);
-                // Geolocation not available
-                displayError('Enable location access to see your weather in real time');
-            }
-        }
-
-        // Load weather on page load
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', getGeolocation);
-        } else {
-            getGeolocation();
-        }
-    </script>
+    <script src="js/app.js"></script>
 </body>
 </html>
