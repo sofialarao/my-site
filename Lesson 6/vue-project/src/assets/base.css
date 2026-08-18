@@ -1,0 +1,36 @@
+:root {
+  --background: #101010;
+  --surface: rgba(31, 31, 31, 0.82);
+  --text: #f5f0e8;
+  --muted: #aaa39a;
+  --accent: #d8ff62;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme='light'] {
+  --background: #f2eee7;
+  --surface: rgba(255, 255, 255, 0.78);
+  --text: #171717;
+  --muted: #6d6962;
+  --accent: #607d1d;
+  --border: rgba(23, 23, 23, 0.14);
+  --shadow: rgba(36, 32, 25, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.35s ease;
+}
