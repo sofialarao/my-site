@@ -1,7 +1,7 @@
 {
-  "installCommand": "cd \"Lesson 6/vue-project\" && npm install",
-  "buildCommand": "cd \"Lesson 6/vue-project\" && npm run build",
-  "outputDirectory": "Lesson 6/vue-project/dist",
+  "installCommand": "cd \"Lesson 8\" && npm ci",
+  "buildCommand": "cd \"Lesson 8\" && npm run build",
+  "outputDirectory": "Lesson 8/dist",
   "rewrites": [
     {
       "source": "/(.*)",
