@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { useTheme } from 'vuetify'
 
-const isLightMode = ref(false)
+const theme = useTheme()
 
-watch(isLightMode, (lightMode) => {
-  document.documentElement.dataset.theme = lightMode ? 'light' : 'dark'
-})
+const isLightMode = () => theme.global.name.value === 'light'
+const toggleTheme = () => {
+  theme.global.name.value = isLightMode() ? 'dark' : 'light'
+}
 </script>
 
 <template>
-  <div class="app-frame">
-    <header class="site-header">
-      <nav class="tab-nav" aria-label="Main navigation">
-        <RouterLink to="/" exact-active-class="tab-active">Home</RouterLink>
-        <RouterLink to="/about" exact-active-class="tab-active">About</RouterLink>
-      </nav>
-
-      <button
-        class="theme-toggle"
-        type="button"
-        :aria-label="isLightMode ? 'Switch to dark mode' : 'Switch to light mode'"
-        :title="isLightMode ? 'Switch to dark mode' : 'Switch to light mode'"
-        @click="isLightMode = !isLightMode"
-      >
-        <svg v-if="isLightMode" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" /></svg>
-        <svg v-else aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" /></svg>
-      </button>
-    </header>
-
+  <v-app>
+    <v-app-bar flat color="transparent" class="px-4">
+      <v-spacer />
+      <v-btn-toggle mandatory variant="outlined" divided aria-label="Main navigation">
+        <v-btn to="/" value="home">Home</v-btn>
+        <v-btn to="/about" value="about">About</v-btn>
+      </v-btn-toggle>
+      <v-btn
+        class="ml-3"
+        :icon="isLightMode() ? 'mdi-weather-night' : 'mdi-weather-sunny'"
+        :aria-label="isLightMode() ? 'Switch to dark mode' : 'Switch to light mode'"
+        :title="isLightMode() ? 'Switch to dark mode' : 'Switch to light mode'"
+        variant="outlined"
+        @click="toggleTheme"
+      />
+    </v-app-bar>
+    <v-main>
     <RouterView />
-  </div>
+    </v-main>
+  </v-app>
 </template>
